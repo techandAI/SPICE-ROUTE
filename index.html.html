@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spice Route Catering · Kerala</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#080405;--wine:#2b0c14;--gold:#e8b75a;--gold2:#fff3cf;--ember:#ff8a3d;--teal:#1d7a80;--cream:#f7ecd9;--mute:#c4ad94;--line:rgba(232,183,90,.2);
+  --disp:"Cinzel",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--fs:clamp(15px,1.05vw + .4rem,18px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;color-scheme:dark;font-size:var(--fs)}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(123,92,255,.28),transparent 40%),radial-gradient(ellipse at 92% 100%,rgba(31,214,180,.2),transparent 45%),var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:.02em;line-height:1.15}
+h2{font-size:clamp(1.9rem,4vw,3.2rem);margin-bottom:16px}
+.eyebrow{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.lead{color:var(--mute);max-width:62ch}
+.sec{padding:120px 0;position:relative;border-top:1px solid var(--line);z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:.9rem;letter-spacing:.05em;border:1px solid var(--gold);color:var(--cream);background:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(232,183,90,.25)}
+.btn.gold{background:linear-gradient(120deg,#fff0c4,#e8b75a 45%,#b87a22);color:#2a1205;border-color:transparent}
+.btn.wa{background:#25d366;border-color:#25d366;color:#052a12}
+.btn:focus-visible,.tab:focus-visible,.add:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.shine{background:linear-gradient(100deg,#ff5b2e,#ffc53d 18%,#1fd6b4 36%,#7b5cff 54%,#ff4fa3 72%,#ff5b2e);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 5s linear infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* colour grade + vignette */
+.grade{position:fixed;inset:0;pointer-events:none;z-index:2;mix-blend-mode:overlay;opacity:.9;
+  background:linear-gradient(160deg,rgba(31,214,180,.5) 0%,rgba(123,92,255,.22) 40%,rgba(255,79,163,.5) 75%,rgba(255,197,61,.45) 100%)}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.8) 100%)}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain .6s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+
+/* header + drawer + dots */
+#rays{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(8,4,5,.8);backdrop-filter:blur(14px);border-color:var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:78px}
+.logo{font-family:var(--disp);font-weight:700;letter-spacing:.1em;color:var(--gold2);font-size:1rem}
+.menu-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;display:grid;place-items:center;gap:5px}
+.menu-btn span{display:block;width:18px;height:1.5px;background:var(--gold2);transition:transform .3s}
+.menu-btn span:nth-child(2){transform:translateY(-1px)}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(3px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){transform:translateY(-3px) rotate(-45deg)}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,88vw);z-index:70;background:linear-gradient(170deg,#2b0c14,#080405);border-left:1px solid var(--line);
+  transform:perspective(1200px) rotateY(18deg) translateX(100%);transform-origin:right center;transition:transform .6s cubic-bezier(.2,.7,.2,1);padding:110px 40px;display:flex;flex-direction:column;gap:18px}
+.drawer.open{transform:perspective(1200px) rotateY(0) translateX(0)}
+.drawer a{font-family:var(--disp);font-size:1.5rem;color:var(--cream);transition:color .2s,transform .3s}
+.drawer a:hover{color:var(--gold);transform:translateX(8px)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:14px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dots a i{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:all .3s}
+.dots a span{opacity:0;transform:translateX(8px);transition:all .3s}
+.dots a:hover span,.dots a.on span{opacity:1;transform:none}
+.dots a.on i{background:var(--gold);box-shadow:0 0 14px var(--gold)}
+@media (max-width:1100px){.dots{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;z-index:1;padding-top:78px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3rem,7vw,6.6rem);line-height:.98}
+.hero h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:.5em;letter-spacing:0;color:var(--cream);margin-top:14px}
+.hero .sub{margin:26px 0 34px;color:var(--mute);font-size:1.15em;max-width:44ch;font-family:var(--serif);font-style:italic}
+.orb{position:relative;height:min(460px,52vw);perspective:1100px;display:grid;place-items:center}
+.plate{position:absolute;width:min(300px,38vw);aspect-ratio:1;border-radius:50%;transform-style:preserve-3d;
+  background:radial-gradient(circle at 34% 28%,#fffaf0,#efe0c3 50%,#a58656);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 120px rgba(255,138,61,.25),inset 0 -12px 30px rgba(0,0,0,.25);animation:drift 9s ease-in-out infinite}
+.plate::after{content:"";position:absolute;inset:24%;border-radius:50%;background:radial-gradient(circle,#d24a1e,#6f1606 72%);box-shadow:inset 0 5px 14px rgba(0,0,0,.45)}
+.plate.b{width:min(230px,29vw);animation-delay:-3s;transform:translate3d(-30%,38%,-140px)}
+.plate.b::after{background:radial-gradient(circle,#3c9a6f,#0c3d28 72%)}
+.plate.c{width:min(170px,22vw);animation-delay:-6s;transform:translate3d(38%,-32%,90px)}
+.plate.c::after{background:radial-gradient(circle,#ffd36a,#8a4a0c 72%)}
+.plate{filter:saturate(1.3)}
+.halo{position:absolute;width:min(520px,62vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(232,183,90,.5);transform:rotateX(72deg);animation:spin 22s linear infinite;box-shadow:0 0 60px rgba(232,183,90,.2)}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:0 -22px}}
+@keyframes spin{to{transform:rotateX(72deg) rotateZ(360deg)}}
+
+/* 3D heading words + 3D list flip-in */
+.w{display:inline-block;transform-origin:50% 100%;transform:perspective(600px) rotateX(-95deg);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.in .w{transform:none;opacity:1;transition-delay:calc(var(--i) * 70ms)}
+.fl{opacity:0;transform:perspective(900px) rotateX(-80deg) translateY(20px);transform-origin:50% 0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.in .fl{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 90ms + 250ms)}
+.tilt{transition:transform .25s,box-shadow .4s,border-color .4s;transform-style:preserve-3d;will-change:transform}
+.tilt:hover{box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 40px rgba(232,183,90,.12)}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:48px}
+.card{padding:32px;border-radius:22px;background:linear-gradient(170deg,rgba(123,92,255,.22),rgba(31,214,180,.06) 60%,rgba(255,79,163,.12));border:1px solid rgba(255,255,255,.12)}
+.card h3{font-size:1.2rem;margin-bottom:10px;color:var(--gold2)}
+.card p{color:var(--mute);font-size:.94em}
+
+/* menu */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 30px}
+.tab{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--cream);font-size:.82rem;letter-spacing:.06em;cursor:pointer;transition:all .3s}
+.tab[aria-selected="true"]{background:linear-gradient(120deg,#fff0c4,#e8b75a);color:#2a1205;border-color:transparent;box-shadow:0 10px 30px rgba(232,183,90,.3)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.dish{position:relative;padding:22px 22px 18px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.dish::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:#1fd6b4;box-shadow:0 0 12px #1fd6b4}
+.dish.nonveg::before{background:#ff8a3d;box-shadow:0 0 12px #ff8a3d}
+.dish{box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+.dish:hover{box-shadow:0 18px 50px rgba(123,92,255,.35)}
+.dish .top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.dish b{font-family:var(--disp);font-size:1.02rem;letter-spacing:.02em}
+.dish .tag{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.dish .price{font-family:var(--disp);color:var(--gold2);font-size:1.05rem;white-space:nowrap}
+.dish p{color:var(--mute);font-size:.88em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dish .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.dish .more{font-size:.78rem;color:var(--gold);letter-spacing:.08em}
+.add{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold2);font-size:1.2rem;cursor:pointer;transition:all .25s}
+.add:hover{background:var(--gold);color:#2a1205}
+.add.on{background:var(--gold);color:#2a1205}
+
+/* sheet (detail with read-aloud + order) */
+.sheet{position:fixed;left:50%;bottom:-120%;transform:translateX(-50%);z-index:80;width:min(560px,92vw);padding:34px 32px;border-radius:26px;background:linear-gradient(170deg,#3a1420,#120609);border:1px solid var(--gold);box-shadow:0 40px 120px rgba(0,0,0,.8);transition:bottom .6s cubic-bezier(.2,.8,.2,1)}
+.sheet.open{bottom:24px}
+.sheet h3{font-size:1.5rem;color:var(--gold2)}
+.sheet .meta{color:var(--mute);font-size:.85em;margin:6px 0 16px}
+.sheet p{color:var(--cream);opacity:.9}
+.sheet .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sheet .x{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--mute);font-size:1.4rem;cursor:pointer}
+
+/* cart tray */
+.tray{position:fixed;left:50%;bottom:-160px;transform:translateX(-50%);z-index:75;width:min(640px,94vw);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px 16px 26px;border-radius:999px;background:rgba(20,8,10,.9);backdrop-filter:blur(14px);border:1px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.6);transition:bottom .5s cubic-bezier(.2,.8,.2,1)}
+.tray.on{bottom:24px}
+.tray .info{font-size:.95rem}
+.tray .info b{color:var(--gold2)}
+
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px;margin-top:48px}
+.pack{padding:40px 30px;border-radius:28px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(170deg,#3a1a5c,#0d1a22 70%)}
+.pack.hot{border-color:#ffc53d;background:radial-gradient(ellipse at top,#ff4fa3,#5a1a6e 45%,#0d1a22 80%);box-shadow:0 30px 80px rgba(255,79,163,.35)}
+.pack h3{font-size:1.4rem;color:var(--gold2)}
+.pack .price{font-family:var(--disp);font-size:2.3rem;margin:16px 0 4px}
+.pack .price small{font-family:var(--sans);font-size:.85rem;color:var(--mute)}
+.pack ul{list-style:none;margin:18px 0 26px;color:var(--mute);font-size:.94em}
+.pack li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.pack li::before{content:"✦  ";color:var(--gold)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-top:48px}
+.step{padding:26px;border-radius:18px;border-top:2px solid var(--gold);background:rgba(255,255,255,.035)}
+.step h3{font-size:1rem;margin-bottom:8px;color:var(--gold2)}
+.step p{color:var(--mute);font-size:.9em}
+
+/* recipes */
+details{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:22px 26px;background:rgba(255,255,255,.03)}
+summary{cursor:pointer;font-family:var(--disp);font-size:1.1rem;color:var(--gold2);letter-spacing:.04em}
+details p{color:var(--mute);margin-top:8px;font-size:.9em}
+details ol{padding-left:22px;margin-top:10px;color:var(--mute)}
+details li{margin:6px 0}
+
+/* booking */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+label{font-size:.76rem;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+input,select,textarea{font:inherit;color:var(--cream);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .2s,box-shadow .2s}
+select option{background:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,183,90,.12)}
+footer{padding:60px 0 150px;color:var(--mute);font-size:.88em;border-top:1px solid var(--line);position:relative;z-index:1}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:860px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  .sec{padding:90px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.w,.fl{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rays" aria-hidden="true"></canvas>
+<div class="grade" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top">SPICE ROUTE</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+  </div>
+</header>
+
+<aside class="drawer" id="drawer" aria-label="Site menu">
+  <a href="#services">Services</a>
+  <a href="#menu">Menu</a>
+  <a href="#packages">Packages</a>
+  <a href="#process">How it works</a>
+  <a href="#recipes">Recipes</a>
+  <a href="#book">Book an event</a>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<nav class="dots" id="dots" aria-label="Sections">
+  <a href="#services" data-s="services"><span>Services</span><i></i></a>
+  <a href="#menu" data-s="menu"><span>Menu</span><i></i></a>
+  <a href="#packages" data-s="packages"><span>Packages</span><i></i></a>
+  <a href="#process" data-s="process"><span>Process</span><i></i></a>
+  <a href="#recipes" data-s="recipes"><span>Recipes</span><i></i></a>
+  <a href="#book" data-s="book"><span>Book</span><i></i></a>
+</nav>
+
+<main id="top" style="position:relative;z-index:1">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Kerala · Catering · Events</p>
+      <h1><span class="shine">Every celebration</span><em>served with light.</em></h1>
+      <p class="sub">Traditional Sadya, Thali and biryani, with decoration and full event management, under one roof.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn gold" href="#book">Get a quote</a>
+        <a class="btn" href="#menu">Explore menu</a>
+      </div>
+    </div>
+    <div class="orb" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="plate"></div>
+      <div class="plate b"></div>
+      <div class="plate c"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap rv">
+    <p class="eyebrow">What we do</p>
+    <h2 class="split3d">Catering and events, complete</h2>
+    <p class="lead">Food, decoration, stage, invitations and the day's schedule are handled by one team.</p>
+    <div class="cards">
+      <div class="card tilt fl"><h3>Wedding catering</h3><p>Sadya, Thali, biryani and buffet for weddings and receptions, with live counters on request.</p></div>
+      <div class="card tilt fl"><h3>Pre-wedding events</h3><p>Haldi, Mehendi, Sangeet and Engagement programmes, with food and decor planned for each.</p></div>
+      <div class="card tilt fl"><h3>Event management</h3><p>Timeline planning, vendor coordination, guest seating and on-the-day supervision.</p></div>
+      <div class="card tilt fl"><h3>Hall and stage decor</h3><p>Mandap, flower decor, lighting, backdrop and table styling in your chosen theme.</p></div>
+      <div class="card tilt fl"><h3>Digital invitations</h3><p>Personalised couple invitations, shared on WhatsApp with RSVP tracking.</p></div>
+      <div class="card tilt fl"><h3>Corporate and private</h3><p>Office lunches, anniversaries, birthdays, housewarming and festival feasts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="wrap rv">
+    <p class="eyebrow">The menu</p>
+    <h2 class="split3d">Traditional taste, modern plating</h2>
+    <p class="lead">Tap any dish to read its description, or order it on WhatsApp. Use + to build a multi-dish order. Use + to build a multi-dish order.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="menu" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="packages">
+  <div class="wrap rv">
+    <p class="eyebrow">Packages</p>
+    <h2 class="split3d">A package for every budget</h2>
+    <p class="lead">Smaller events get the same care at a lower per-plate rate. Every package can be customised.</p>
+    <div class="packs">
+      <div class="pack tilt fl" data-pack="Essential" data-price="250">
+        <h3>Essential</h3>
+        <div class="price">₹250 <small>/ plate</small></div>
+        <ul><li>Veg meals (Sadya or Thali)</li><li>2 starters, 2 curries, dessert</li><li>Basic table setup</li><li>Minimum 50 guests</li></ul>
+        <button class="btn" data-order-pack>Order on WhatsApp</button>
+      </div>
+      <div class="pack hot tilt fl" data-pack="Celebration" data-price="450">
+        <h3>Celebration</h3>
+        <div class="price">₹450 <small>/ plate</small></div>
+        <ul><li>Veg and non-veg options</li><li>Biryani or Pulao with raita</li><li>3 starters, 3 curries, 2 desserts</li><li>Stage and table decor</li><li>Coordinator on the day</li></ul>
+        <button class="btn gold" data-order-pack>Order on WhatsApp</button>
+      </div>
+      <div class="pack tilt fl" data-pack="Royal" data-price="800">
+        <h3>Royal</h3>
+        <div class="price">₹800 <small>/ plate</small></div>
+        <ul><li>Full multi-cuisine menu</li><li>Live counters and buffet styling</li><li>Premium mandap decor</li><li>Digital invitations included</li><li>Full event management</li></ul>
+        <button class="btn" data-order-pack>Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap rv">
+    <p class="eyebrow">How it works</p>
+    <h2 class="split3d">From enquiry to celebration</h2>
+    <div class="steps">
+      <div class="step fl"><h3>01 · Enquire</h3><p>Share your date, guest count and event type.</p></div>
+      <div class="step fl"><h3>02 · Quote</h3><p>Receive a clear package quote with menu options.</p></div>
+      <div class="step fl"><h3>03 · Tasting</h3><p>Taste the dishes before you confirm the menu.</p></div>
+      <div class="step fl"><h3>04 · Book</h3><p>Pay an advance to lock your date.</p></div>
+      <div class="step fl"><h3>05 · Celebrate</h3><p>We handle food, decor and timing on the day.</p></div>
+      <div class="step fl"><h3>06 · Feedback</h3><p>We review the event with you and keep your recipe notes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="recipes">
+  <div class="wrap rv">
+    <p class="eyebrow">Signature recipes</p>
+    <h2 class="split3d">Taste of Kerala, step by step</h2>
+    <details open class="fl"><summary>Chicken Ghee Roast</summary><p>Serves 4 · 45 minutes</p>
+      <ol><li>Marinate chicken with chilli powder, pepper, vinegar and salt for 30 minutes.</li><li>Roast red chillies, pepper and cumin, then grind with garlic and ginger.</li><li>Fry onions in ghee until golden, add the paste and cook until fragrant.</li><li>Add chicken, cover and cook on low heat until tender and glossy.</li></ol></details>
+    <details class="fl"><summary>Kerala Fish Molee</summary><p>Serves 4 · 30 minutes</p>
+      <ol><li>Season fish with turmeric and salt.</li><li>Saute onion, ginger, garlic and green chillies in coconut oil.</li><li>Add coconut milk, curry leaves and fish, and simmer gently until cooked.</li></ol></details>
+    <details class="fl"><summary>Vegetable Stew</summary><p>Serves 4 · 30 minutes</p>
+      <ol><li>Cook potato, carrot, beans and peas in a little water.</li><li>Add thin and thick coconut milk, green chillies and ginger.</li><li>Finish with coconut oil and curry leaves.</li></ol></details>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="wrap split rv">
+    <div>
+      <p class="eyebrow">Booking</p>
+      <h2 class="split3d">Book your event</h2>
+      <p class="lead">Tell us about your celebration. We reply within one working day with a quote. Final pricing depends on guest count and menu.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="n">Name</label><input id="n"></div>
+      <div class="f"><label for="p">Phone (WhatsApp)</label><input id="p" type="tel" placeholder="10-digit number"></div>
+      <div class="f"><label for="ev">Event type</label>
+        <select id="ev"><option>Wedding</option><option>Engagement</option><option>Haldi / Mehendi</option><option>Sangeet / Reception</option><option>Birthday</option><option>Corporate</option><option>Other</option></select></div>
+      <div class="f"><label for="dt">Event date</label><input id="dt" type="date"></div>
+      <div class="f"><label for="g">Guest count</label><input id="g" type="number" min="10" placeholder="e.g. 300"></div>
+      <div class="f"><label for="pk">Package</label>
+        <select id="pk"><option>Essential</option><option selected>Celebration</option><option>Royal</option><option>Custom</option></select></div>
+      <div class="f full"><label for="m">Menu wishes or requests</label><textarea id="m" rows="3"></textarea></div>
+      <div class="f full"><button class="btn gold" type="submit">Send booking on WhatsApp</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer style="margin:0 auto">
+  <div class="wrap">
+    <span>© <span id="yr"></span> Spice Route Catering · Kerala</span>
+    <span>Serving Kerala with traditional taste and modern service.</span>
+  </div>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
+  <button class="x" id="sheetX" aria-label="Close">×</button>
+  <h3 id="shName"></h3>
+  <div class="meta" id="shMeta"></div>
+  <p id="shDesc"></p>
+  <div class="acts">
+    
+    <button class="btn" id="shAdd">Add to order</button>
+    <button class="btn wa" id="shWa">Order on WhatsApp</button>
+  </div>
+</div>
+<div class="tray" id="tray">
+  <div class="info"><b id="trCount">0</b> items · Total <b id="trTotal">₹0</b></div>
+  <button class="btn wa" id="trSend">Send order on WhatsApp</button>
+</div>
+<a class="btn wa" id="waFloat" href="#" target="_blank" rel="noopener" style="position:fixed;right:22px;bottom:96px;z-index:60">WhatsApp us</a>
+
+<script>
+/* ---------- settings: replace before going live ---------- */
+const WA_NUMBER = "919999999999";
+const BRAND = "Spice Route Catering";
+/* [name, veg/nonveg, price, description] */
+const MENU = [
+ {cat:"South Indian", items:[
+  ["Sadya (full vegetarian feast)","veg","₹280","A traditional Kerala feast served on a banana leaf with rice, sambar, avial, thoran, pachadi, pickles and payasam."],
+  ["Appam with Stew","veg","₹120","Soft lacy rice pancakes with a mild coconut milk vegetable stew, perfect for breakfast or a light celebration meal."],
+  ["Puttu and Kadala Curry","veg","₹110","Steamed rice and coconut cylinders served with a spiced black chickpea curry, a Kerala classic."],
+  ["Idiyappam with Egg Curry","nonveg","₹150","Delicate steamed rice string hoppers served with a coconut-based egg curry with black pepper and curry leaves."],
+  ["Parotta and Beef Fry","nonveg","₹180","Flaky layered parottas with a dry, peppery beef fry cooked slowly with coconut slices and Kerala spices."]]},
+ {cat:"North Indian", items:[
+  ["Dal Makhani","veg","₹130","Black lentils slow-cooked overnight with butter and cream, rich, smoky and deeply satisfying."],
+  ["Paneer Butter Masala","veg","₹160","Soft cottage cheese cubes in a silky tomato and cashew gravy finished with butter and fenugreek."],
+  ["Butter Naan","veg","₹40","Tandoor-baked leavened bread brushed with butter, served warm with any curry."],
+  ["Mutton Rogan Josh","nonveg","₹260","A Kashmiri-style mutton curry with aromatic spices, yoghurt and a deep red gravy."],
+  ["Chicken Tikka Masala","nonveg","₹220","Smoky grilled chicken pieces simmered in a creamy, mildly spiced tomato sauce."]]},
+ {cat:"Thali", items:[
+  ["Kerala Veg Thali","veg","₹160","A full vegetarian thali with rice, sambar, two curries, poriyal, pachadi, papadam and payasam."],
+  ["Special Non-veg Thali","nonveg","₹230","Rice with a chicken curry, fish fry, egg roast, sambar, two sides and dessert on one plate."],
+  ["Royal Thali (mixed)","nonveg","₹320","A premium thali with mutton, chicken, fish, prawns, vegetables and dessert, for special occasions."]]},
+ {cat:"Chicken", items:[
+  ["Chicken Ghee Roast","nonveg","₹230","Chicken roasted in ghee with a red chilli and pepper masala from the Mangalore and Kerala coast."],
+  ["Chicken Biryani","nonveg","₹200","Fragrant long-grain rice layered with spiced chicken, saffron, fried onions and mint."],
+  ["Chicken 65","nonveg","₹180","Crisp deep-fried chicken bites tossed with curry leaves, green chilli and ginger."]]},
+ {cat:"Mutton", items:[
+  ["Mutton Biryani","nonveg","₹320","Slow-cooked mutton with Kerala-style biryani rice, cashews, raisins and whole spices."],
+  ["Mutton Fry (Kerala style)","nonveg","₹290","Tender mutton pieces sauteed with coconut slices, shallots and black pepper."],
+  ["Mutton Stew","nonveg","₹280","A mild, creamy coconut milk stew with soft mutton, potato and whole spices."]]},
+ {cat:"Fish", items:[
+  ["Kerala Fish Molee","nonveg","₹240","Fish gently simmered in coconut milk with green chilli, ginger and curry leaves."],
+  ["Karimeen Pollichathu","nonveg","₹350","Pearl spot fish marinated in spices, wrapped in banana leaf and grilled until fragrant."],
+  ["Fish Fry","nonveg","₹180","Fish marinated in Kerala masala, shallow-fried until golden and crisp at the edges."]]},
+ {cat:"Fry Items", items:[
+  ["Beef Fry","nonveg","₹210","Beef slow-roasted with coconut, shallots and pepper until dry, spicy and rich."],
+  ["Egg Roast","nonveg","₹90","Boiled eggs roasted in an onion and tomato masala with curry leaves."],
+  ["Veg Cutlet","veg","₹45","Crisp golden cutlets with mashed vegetables, spices and a crunchy coating."],
+  ["Pepper Chicken Fry","nonveg","₹220","Chicken pieces fried with black pepper, curry leaves and fresh coconut."]]},
+ {cat:"Veg", items:[
+  ["Vegetable Stew","veg","₹120","A gentle coconut milk stew with potato, carrot, beans and peas."],
+  ["Avial","veg","₹110","Mixed vegetables cooked with yoghurt, coconut and curry leaves, finished with coconut oil."],
+  ["Thoran","veg","₹60","Finely chopped vegetables stir-fried with grated coconut and mustard seeds."],
+  ["Palak Paneer","veg","₹170","Paneer cubes in a smooth spinach gravy with cream and garlic."]]},
+ {cat:"Rice and Pulao", items:[
+  ["Kerala Matta Rice","veg","₹60","Red rice with a nutty flavour, the staple of a Kerala meal."],
+  ["Vegetable Pulao","veg","₹130","Basmati rice cooked with seasonal vegetables and whole spices."],
+  ["Chicken Pulao","nonveg","₹170","Basmati rice with chicken, caramelised onion and a light spice blend."],
+  ["Ghee Rice","veg","₹110","Fragrant basmati rice cooked in ghee with cashews and whole spices."]]},
+ {cat:"Salads", items:[
+  ["Kachumber Salad","veg","₹60","Fresh cucumber, onion, tomato and coriander with lemon and a pinch of chaat masala."],
+  ["Cucumber Pachadi","veg","₹50","Yoghurt and cucumber with coconut and mustard, a cooling Kerala side."],
+  ["Chicken Caesar Salad","nonveg","₹120","Crisp lettuce, grilled chicken, parmesan and a creamy dressing."]]},
+ {cat:"Desserts", items:[
+  ["Payasam (Ada / Parippu)","veg","₹80","A traditional Kerala dessert of jaggery, coconut milk and rice ada or lentils."],
+  ["Double Ka Meetha","veg","₹90","Fried bread soaked in saffron-scented sugar syrup, topped with nuts and cream."],
+  ["Rasmalai","veg","₹100","Soft paneer discs in lightly sweetened milk flavoured with cardamom and saffron."],
+  ["Fruit Custard","veg","₹90","Fresh seasonal fruit in a silky vanilla custard, chilled before serving."]]}
+];
+
+
+/* extra dishes added to every category */
+const EXTRA = {
+ "South Indian":[["Kerala Chicken Stew","nonveg","₹170","A mild coconut milk chicken stew with whole spices, served with appam or idiyappam."],["Vegetable Ishtu","veg","₹100","Light coconut milk vegetable stew with potatoes, carrots and peas, a comfort classic."]],
+ "North Indian":[["Chole Bhature","veg","₹140","Spiced chickpea curry served with fluffy deep-fried bhature."],["Aloo Gobi","veg","₹110","Potato and cauliflower dry-cooked with cumin, ginger and tomatoes."],["Hyderabadi Dum Chicken","nonveg","₹240","Chicken slow-cooked in a sealed pot with yoghurt, saffron and fried onions."]],
+ "Thali":[["Sadhya Mini Thali","veg","₹140","A compact vegetarian thali with rice, sambar, two sides and payasam for smaller gatherings."]],
+ "Chicken":[["Chicken Tikka","nonveg","₹210","Boneless chicken marinated in yoghurt and spices, grilled in a tandoor for a smoky finish."],["Chicken Kebab Platter","nonveg","₹260","Assorted chicken kebabs with mint chutney and sliced onions, a crowd favourite."]],
+ "Mutton":[["Mutton Chops","nonveg","₹300","Pan-seared mutton chops with a peppery Kerala masala."],["Mutton Korma","nonveg","₹290","A rich, nutty and mildly spiced mutton curry with cashew and cream."]],
+ "Fish":[["Fish Pollichathu","nonveg","₹260","Fish marinated in spices and wrapped in banana leaf, baked until the flavours fuse."],["Prawns Roast","nonveg","₹280","Prawns roasted with onion, curry leaves and Kerala masala until dry and aromatic."]],
+ "Fry Items":[["Prawns Fry","nonveg","₹250","Tiger prawns tossed with coconut, pepper and curry leaves."],["Paneer Tikka","veg","₹170","Chunks of paneer and capsicum, grilled with spices and mint chutney."],["Mushroom Fry","veg","₹130","Mushrooms roasted with pepper, garlic and curry leaves."]],
+ "Veg":[["Mixed Vegetable Curry","veg","₹130","Seasonal vegetables cooked in a light tomato and onion gravy."],["Kerala Mezhukkupuratti","veg","₹100","Stir-fried vegetables with coconut, shallots and curry leaves."],["Dal Tadka","veg","₹110","Yellow lentils tempered with garlic, cumin and dried red chilli."]],
+ "Rice and Pulao":[["Lemon Rice","veg","₹80","Tangy rice tempered with mustard seeds, peanuts and curry leaves."],["Mutton Pulao","nonveg","₹230","Basmati rice with tender mutton, whole spices and fried onions."],["Jeera Rice","veg","₹90","Basmati rice flavoured with roasted cumin and ghee."]],
+ "Salads":[["Fruit Salad","veg","₹90","Seasonal fresh fruits with honey and a squeeze of lime."],["Sprouts Salad","veg","₹70","Sprouted moong and chickpeas with onion, tomato and lemon."],["Grilled Chicken Salad","nonveg","₹150","Herb-marinated grilled chicken on a crisp mixed leaf salad."]],
+ "Desserts":[["Gulab Jamun","veg","₹60","Soft milk-solid dumplings soaked in cardamom scented sugar syrup."],["Chocolate Mousse","veg","₹120","Light and airy chocolate mousse with whipped cream."],["Ice Cream Sundae","veg","₹110","Vanilla ice cream with chocolate sauce, nuts and fresh fruit."]]
+};
+MENU.forEach(c => { (EXTRA[c.cat] || []).forEach(it => c.items.push(it)); });
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const num = s => Number(String(s).replace(/[^\d]/g, ""));
+const waUrl = msg => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+const cart = {};
+let current = null;
+
+/* ---------- menu render ---------- */
+const tabs = $("tabs"), grid = $("menuGrid");
+function dishCard(name, type, price, desc, cat, k){
+  const on = cart[name] ? " on" : "";
+  return `<div class="dish tilt ${type}" data-name="${name}" data-cat="${cat}" data-k="${k}" tabindex="0" role="button" aria-label="${name}">
+    <div class="top"><div><b>${name}</b><div class="tag">${type === "veg" ? "Vegetarian" : "Non-vegetarian"} · ${cat}</div></div><span class="price">${price}</span></div>
+    <p>${desc}</p>
+    <div class="row"><span class="more">View details</span><button class="add${on}" data-add="${name}" aria-label="Add ${name} to order">${cart[name] ? "✓" : "+"}</button></div>
+  </div>`;
+}
+function show(i){
+  [...tabs.children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
+  const list = i === 0 ? MENU.flatMap(c => c.items.map(it => [it, c.cat])) : MENU[i - 1].items.map(it => [it, MENU[i - 1].cat]);
+  grid.innerHTML = list.map(([[n, t, p, d], c], k) => dishCard(n, t, p, d, c, k)).join("");
+  requestAnimationFrame(() => grid.querySelectorAll(".dish").forEach((el, k) => { el.style.opacity = 0; el.style.transform = `perspective(900px) rotateX(-70deg) translateY(30px)`; setTimeout(() => { el.style.transition = "transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s, box-shadow .4s"; el.style.opacity = 1; el.style.transform = ""; }, 40 * k); }));
+}
+["All", ...MENU.map(m => m.cat)].forEach((label, i) => {
+  const b = document.createElement("button");
+  b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab"); b.textContent = label;
+  b.addEventListener("click", () => show(i));
+  tabs.appendChild(b);
+});
+show(0);
+
+function findItem(name){
+  for (const c of MENU) for (const it of c.items) if (it[0] === name) return {name: it[0], type: it[1], price: it[2], desc: it[3], cat: c.cat};
+}
+
+/* ---------- menu interactions (delegated) ---------- */
+grid.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if (add) { e.stopPropagation(); toggleCart(add.dataset.add, add); return; }
+  const card = e.target.closest(".dish");
+  if (card) openSheet(findItem(card.dataset.name));
+});
+grid.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("dish")) { e.preventDefault(); openSheet(findItem(e.target.dataset.name)); }
+});
+
+/* ---------- cart ---------- */
+function toggleCart(name, btn){
+  if (cart[name]) delete cart[name]; else cart[name] = 1;
+  const on = !!cart[name];
+  if (btn) { btn.classList.toggle("on", on); btn.textContent = on ? "✓" : "+"; }
+  updateTray();
+}
+function cartLines(){
+  return Object.keys(cart).map(n => findItem(n)).filter(Boolean);
+}
+function updateTray(){
+  const lines = cartLines();
+  const total = lines.reduce((s, it) => s + num(it.price), 0);
+  $("trCount").textContent = lines.length;
+  $("trTotal").textContent = "₹" + total;
+  $("tray").classList.toggle("on", lines.length > 0);
+}
+function orderMessage(lines, title){
+  const total = lines.reduce((s, it) => s + num(it.price), 0);
+  const body = lines.map(it => `• ${it.name} (${it.cat}) — ${it.price}`).join("\n");
+  return `Hi ${BRAND}, I would like to order:\n${title ? title + "\n" : ""}${body}\n\nEstimated total: ₹${total} (per plate)\nPlease confirm availability and send a quote.`;
+}
+$("trSend").addEventListener("click", () => window.open(waUrl(orderMessage(cartLines())), "_blank", "noopener"));
+
+/* ---------- detail sheet with read-aloud and single-item order ---------- */
+function openSheet(it){
+  if (!it) return;
+  current = it;
+  $("shName").textContent = it.name;
+  $("shMeta").textContent = `${it.cat} · ${it.type === "veg" ? "Vegetarian" : "Non-vegetarian"} · ${it.price} per plate`;
+  $("shDesc").textContent = it.desc;
+  $("shAdd").textContent = cart[it.name] ? "Remove from order" : "Add to order";
+  $("sheet").classList.add("open"); $("scrim").classList.add("on");
+}
+function closeSheet(){ $("sheet").classList.remove("open"); $("scrim").classList.remove("on"); }
+$("sheetX").addEventListener("click", closeSheet);
+$("scrim").addEventListener("click", () => { closeSheet(); closeDrawer(); });
+$("shAdd").addEventListener("click", () => {
+  if (!current) return;
+  toggleCart(current.name, null);
+  $("shAdd").textContent = cart[current.name] ? "Remove from order" : "Add to order";
+  show(tabs.querySelector('[aria-selected="true"]') ? [...tabs.children].findIndex(b => b.getAttribute("aria-selected") === "true") : 0);
+});
+$("shWa").addEventListener("click", () => {
+  if (!current) return;
+  window.open(waUrl(orderMessage([current], "Single item order:")), "_blank", "noopener");
+});
+
+/* ---------- packages ---------- */
+document.querySelectorAll("[data-order-pack]").forEach(btn => btn.addEventListener("click", () => {
+  const p = btn.closest("[data-pack]");
+  const msg = `Hi ${BRAND}, I am interested in the ${p.dataset.pack} package at ₹${p.dataset.price} per plate. Please share a detailed quote for my event.`;
+  window.open(waUrl(msg), "_blank", "noopener");
+}));
+
+/* ---------- booking form ---------- */
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("n").value.trim();
+  const phone = $("p").value.replace(/\D/g, "");
+  if (name.length < 2 || !/^[6-9]\d{9}$/.test(phone)) { alert("Please enter your name and a valid 10-digit phone number."); return; }
+  const msg = `Hi ${BRAND}, booking enquiry:\nName: ${name}\nPhone: ${phone}\nEvent: ${$("ev").value}\nDate: ${$("dt").value || "not set"}\nGuests: ${$("g").value || "not set"}\nPackage: ${$("pk").value}\nNotes: ${$("m").value || "none"}`;
+  window.open(waUrl(msg), "_blank", "noopener");
+});
+
+/* ---------- drawer ---------- */
+function closeDrawer(){ $("drawer").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false"); $("scrim").classList.remove("on"); }
+$("menuBtn").addEventListener("click", () => {
+  const open = !$("drawer").classList.contains("open");
+  $("drawer").classList.toggle("open", open); $("scrim").classList.toggle("on", open);
+  $("menuBtn").setAttribute("aria-expanded", String(open));
+});
+$("drawer").addEventListener("click", e => { if (e.target.tagName === "A") closeDrawer(); });
+
+/* ---------- misc ---------- */
+$("waFloat").href = waUrl("Hi, I would like a catering quote.");
+$("yr").textContent = new Date().getFullYear();
+addEventListener("scroll", () => $("hdr").classList.toggle("solid", scrollY > 40), {passive: true});
+
+/* split headings into 3D flipping words */
+document.querySelectorAll(".split3d").forEach(h => {
+  const words = h.textContent.trim().split(" ");
+  h.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+});
+/* reveal + list flip-in */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target;
+  el.classList.add("in");
+  el.querySelectorAll(".fl").forEach((c, i) => c.style.setProperty("--d", i));
+  io.unobserve(el);
+}), {threshold: .15});
+document.querySelectorAll(".rv, .fl, .sec").forEach(el => io.observe(el));
+document.querySelectorAll(".sec").forEach(s => s.classList.add("rv"));
+
+/* section dots */
+const dotLinks = [...document.querySelectorAll("#dots a")];
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) dotLinks.forEach(a => a.classList.toggle("on", a.dataset.s === e.target.id));
+}), {rootMargin: "-45% 0px -45% 0px"});
+["services","menu","packages","process","recipes","book"].forEach(id => so.observe(document.getElementById(id)));
+
+/* 3D tilt on pointer */
+document.addEventListener("pointermove", e => {
+  const el = e.target.closest && e.target.closest(".tilt");
+  document.querySelectorAll(".tilt").forEach(t => { if (t !== el) t.style.transform = ""; });
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  el.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateZ(6px)`;
+});
+document.addEventListener("pointerleave", () => document.querySelectorAll(".tilt").forEach(t => t.style.transform = ""), true);
+
+/* ---------- light rays + dust (canvas) ---------- */
+(function(){
+  const c = $("rays"), g = c.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, dpr, dust = [];
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = c.width = innerWidth * dpr; H = c.height = innerHeight * dpr;
+    dust = Array.from({length: 120}, () => ({x: Math.random() * W, y: Math.random() * H, z: .3 + Math.random() * .7, s: Math.random() * 6.28}));
+  }
+  addEventListener("resize", size); size();
+  const beams = Array.from({length: 7}, (_, i) => ({x: .18 + i * .12 + Math.random() * .05, w: .04 + Math.random() * .05, sp: .15 + Math.random() * .25, ph: Math.random() * 6.28, a: .05 + Math.random() * .06, hue: Math.random() * 360}));
+  let t = 0;
+  function frame(){
+    t += reduce ? 0 : .01;
+    g.clearRect(0, 0, W, H);
+    g.globalCompositeOperation = "lighter";
+    for (const b of beams){
+      const sway = Math.sin(t * b.sp + b.ph) * .06;
+      const x0 = (b.x + sway) * W;
+      const grd = g.createLinearGradient(x0, 0, x0 + W * b.w * .4, H);
+      grd.addColorStop(0, `hsla(${(b.hue + t * 30) % 360},100%,70%,${b.a * 1.8})`);
+      grd.addColorStop(.6, `hsla(${(b.hue + t * 30 + 50) % 360},100%,60%,${b.a * .6})`);
+      grd.addColorStop(1, "hsla(0,0%,0%,0)");
+      g.fillStyle = grd;
+      g.beginPath();
+      g.moveTo(x0 - W * b.w * .2, 0); g.lineTo(x0 + W * b.w * .2, 0);
+      g.lineTo(x0 + W * b.w * 1.1 + W * sway * .5, H); g.lineTo(x0 - W * b.w * .8 + W * sway * .5, H);
+      g.closePath(); g.fill();
+    }
+    for (const d of dust){
+      d.x += Math.sin(t + d.s) * .3 * d.z; d.y -= .25 * d.z;
+      if (d.y < -4) { d.y = H + 4; d.x = Math.random() * W; }
+      g.fillStyle = `rgba(255,220,180,${.25 + .35 * d.z * (.6 + .4 * Math.sin(t * 3 + d.s))})`;
+      g.beginPath(); g.arc(d.x, d.y, (.8 + 1.8 * d.z) * dpr, 0, 6.283); g.fill();
+    }
+    g.globalCompositeOperation = "source-over";
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
