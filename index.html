@@ -316,6 +316,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <form id="form" novalidate>
       <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
       <div class="f"><label for="p">Phone (WhatsApp)</label><input id="p" name="phone" type="tel" inputmode="numeric" placeholder="10-digit number" autocomplete="tel" required></div>
+      <div class="f"><label for="em">Email (for confirmation)</label><input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
       <div class="f"><label for="ev">Event type</label>
         <select id="ev" name="event"><option>Wedding</option><option>Engagement</option><option>Haldi / Mehendi</option><option>Sangeet / Reception</option><option>Birthday</option><option>Corporate</option><option>Other</option></select></div>
       <div class="f"><label for="dt">Event date</label><input id="dt" name="date" type="date"></div>
@@ -356,8 +357,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <script>
 /* ================= SETTINGS: change these before going live ================= */
-const WA_NUMBER = "91999999999";                              // country code + number, no +, no spaces
-const WEBHOOK_URL = "https://testaicyb.app.n8n.cloud/webhook-test/booking"; // n8n production webhook URL
+const WA_NUMBER = "919496987078";                              // country code + number, no +, no spaces
+const WEBHOOK_URL = "https://testaicyb.app.n8n.cloud/webhook/booking"; // n8n production webhook URL
 const BRAND = "Spice Route Catering";
 const WEBHOOK_READY = !WEBHOOK_URL.includes("YOUR-N8N-DOMAIN");
 
@@ -581,9 +582,13 @@ $("form").addEventListener("submit", async e => {
   if (name.length < 2) { setMsg("Please enter your name.", "err"); $("n").focus(); return; }
   if (!/^[6-9]\d{9}$/.test(phone)) { setMsg("Please enter a valid 10-digit phone number.", "err"); $("p").focus(); return; }
 
+  const emailVal = $("em").value.trim();
+  if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { setMsg("Please enter a valid email address, or leave it empty.", "err"); $("em").focus(); return; }
+
   const payload = {
     name,
     phone,
+    email: emailVal,
     event: $("ev").value,
     date: $("dt").value,
     guests: $("g").value,
