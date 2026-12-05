@@ -161,6 +161,7 @@ select option{background:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,183,90,.12)}
 .form-msg{grid-column:1/-1;font-size:.92em;min-height:1.4em;color:var(--mute)}
 .form-msg.ok{color:#8fe3b0}
+.form-msg.ok::before{content:"\2714";display:inline-block;margin-right:8px;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#2e7d4f;color:#fff;font-weight:700;font-size:.85em}
 .form-msg.err{color:#ffb4a0}
 footer{padding:60px 0 150px;color:var(--mute);font-size:.88em;border-top:1px solid var(--line);position:relative;z-index:1}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -620,7 +621,7 @@ $("form").addEventListener("submit", async e => {
       signal: controller.signal
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    setMsg("✓ Thank you! We received your request and will reply within one working day.", "ok");
+    setMsg("Thank you! We received your request and will reply within one working day.", "ok");
     $("form").reset();
   } catch (err) {
     console.error("Booking submit failed:", err);
