@@ -599,10 +599,9 @@ $("form").addEventListener("submit", async e => {
     submittedAt: new Date().toISOString()
   };
 
-  /* not configured yet: fall back to WhatsApp so the lead is not lost */
+  /* webhook must be configured; no WhatsApp redirect */
   if (!WEBHOOK_READY) {
-    setMsg("Online booking is not connected yet. Opening WhatsApp instead.", "err");
-    window.open(waUrl(bookingText(payload)), "_blank", "noopener");
+    setMsg("Booking form is not connected yet. Please contact us directly.", "err");
     return;
   }
 
@@ -621,7 +620,7 @@ $("form").addEventListener("submit", async e => {
       signal: controller.signal
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
-    setMsg("Thank you! We received your request and will reply within one working day.", "ok");
+    setMsg("✓ Thank you! We received your request and will reply within one working day.", "ok");
     $("form").reset();
   } catch (err) {
     console.error("Booking submit failed:", err);
