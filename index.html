@@ -317,7 +317,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <form id="form" novalidate>
       <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
       <div class="f"><label for="p">Phone (WhatsApp)</label><input id="p" name="phone" type="tel" inputmode="numeric" placeholder="10-digit number" autocomplete="tel" required></div>
-      <div class="f"><label for="em">Email (for confirmation)</label><input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="f"><label for="em">Email (required, for confirmation)</label><input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
       <div class="f"><label for="ev">Event type</label>
         <select id="ev" name="event"><option>Wedding</option><option>Engagement</option><option>Haldi / Mehendi</option><option>Sangeet / Reception</option><option>Birthday</option><option>Corporate</option><option>Other</option></select></div>
       <div class="f"><label for="dt">Event date</label><input id="dt" name="date" type="date"></div>
@@ -584,7 +584,7 @@ $("form").addEventListener("submit", async e => {
   if (!/^[6-9]\d{9}$/.test(phone)) { setMsg("Please enter a valid 10-digit phone number.", "err"); $("p").focus(); return; }
 
   const emailVal = $("em").value.trim();
-  if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { setMsg("Please enter a valid email address, or leave it empty.", "err"); $("em").focus(); return; }
+  if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { setMsg("Please enter a valid email address. We send your confirmation there.", "err"); $("em").focus(); return; }
 
   const payload = {
     name,
